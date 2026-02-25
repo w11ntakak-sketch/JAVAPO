@@ -1,0 +1,12 @@
+com\familyexpense\ExpenseTrackerBackendApplication.class
+com\familyexpense\ExpenseTrackerBackendApplication$1.class
+com\familyexpense\service\ExpenseService.class
+com\familyexpense\controller\HealthController.class
+com\familyexpense\repository\UserRepository.class
+com\familyexpense\repository\ExpenseRepository.class
+com\familyexpense\controller\CategoryController.class
+com\familyexpense\model\User.class
+com\familyexpense\controller\ExpenseController.class
+com\familyexpense\model\Expense.class
+com\familyexpense\service\UserService.class
+com\familyexpense\controller\UserController.class
