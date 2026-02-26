@@ -7,6 +7,8 @@ class User {
   final DateTime? updatedAt;
   final String? currency;
   final double? monthlyBudget;
+  final bool? isBlocked;
+  final DateTime? blockedAt;
 
   User({
     required this.id,
@@ -17,6 +19,8 @@ class User {
     this.updatedAt,
     this.currency = 'USD',
     this.monthlyBudget,
+    this.isBlocked,
+    this.blockedAt,
   });
 
   factory User.fromJson(Map<String, dynamic> json) {
@@ -33,6 +37,10 @@ class User {
       monthlyBudget: json['monthly_budget'] != null
           ? (json['monthly_budget'] as num).toDouble()
           : null,
+      isBlocked: json['is_blocked'] as bool?,
+      blockedAt: json['blocked_at'] != null
+          ? DateTime.parse(json['blocked_at'] as String)
+          : null,
     );
   }
 
@@ -46,6 +54,8 @@ class User {
       'updated_at': updatedAt?.toIso8601String(),
       'currency': currency,
       'monthly_budget': monthlyBudget,
+      'is_blocked': isBlocked,
+      'blocked_at': blockedAt?.toIso8601String(),
     };
   }
 
@@ -58,6 +68,8 @@ class User {
     DateTime? updatedAt,
     String? currency,
     double? monthlyBudget,
+    bool? isBlocked,
+    DateTime? blockedAt,
   }) {
     return User(
       id: id ?? this.id,
@@ -68,6 +80,8 @@ class User {
       updatedAt: updatedAt ?? this.updatedAt,
       currency: currency ?? this.currency,
       monthlyBudget: monthlyBudget ?? this.monthlyBudget,
+      isBlocked: isBlocked ?? this.isBlocked,
+      blockedAt: blockedAt ?? this.blockedAt,
     );
   }
 }

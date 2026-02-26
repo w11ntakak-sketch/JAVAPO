@@ -86,6 +86,12 @@ class AuthProvider with ChangeNotifier {
     try {
       await _supabaseService.signIn(email, password);
       await _loadUserProfile();
+
+      // Проверка блокировки
+      if (_currentUser?.isBlocked == true) {
+        await signOut();
+        throw Exception('Ваш аккаунт заблокирован');
+      }
     } finally {
       _isLoading = false;
       notifyListeners();
